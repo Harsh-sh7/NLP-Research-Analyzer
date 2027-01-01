@@ -113,7 +113,7 @@ export default function LandingPage() {
       {/* Minimal Footer */}
       <div className="flex items-center gap-2 mt-20 text-zinc-400 dark:text-zinc-500 text-xs font-semibold tracking-wider uppercase">
         <ShieldCheck className="w-4 h-4 text-blue-500" />
-        <span>Local SQLite & File Persistence Active</span>
+        <span>Accounts, documents and reports saved to MongoDB</span>
       </div>
 
     </div>
