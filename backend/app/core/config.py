@@ -1,3 +1,4 @@
+import logging
 import os
 from typing import List
 from pydantic_settings import BaseSettings
@@ -59,9 +60,6 @@ class Settings(BaseSettings):
     MONGODB_URI: str = os.getenv("MONGODB_URI", "mongodb://localhost:27017")
     MONGODB_DB_NAME: str = os.getenv("MONGODB_DB_NAME", "nlp_research")
 
-    # ── Redis (Optional) ──────────────────────────────────────────────────────
-    REDIS_URL: str = os.getenv("REDIS_URL", "")
-
     # ── File Uploads ──────────────────────────────────────────────────────────
     UPLOAD_DIR: str = os.path.join(
         os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "uploads"
@@ -79,6 +77,11 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+
+if settings.SECRET_KEY.startswith(("insecure_default", "change_me")):
+    logging.getLogger(__name__).warning(
+        "SECRET_KEY is not set. Anyone can forge logins; set a random value before deploying."
+    )
 
 # Ensure the upload directory exists at startup
 os.makedirs(settings.UPLOAD_DIR, exist_ok=True)

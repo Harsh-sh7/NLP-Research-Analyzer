@@ -198,11 +198,13 @@ async def websocket_endpoint(websocket: WebSocket, job_id: str, token: str):
                     "metrics": report["metrics"],
                     "citations": report["citations"],
                 })
+                return
         elif job.get("status") == "failed":
             await websocket.send_json({
                 "type": "failed",
                 "error": "This job previously failed.",
             })
+            return
 
         while True:
             data = await queue.get()

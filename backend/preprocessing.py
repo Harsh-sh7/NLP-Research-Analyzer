@@ -1,25 +1,35 @@
-import nltk
-import ssl
+import os
 
-try:
-    _create_unverified_https_context = ssl._create_unverified_context
-except AttributeError:
-    pass
-else:
-    ssl._create_default_https_context = _create_unverified_https_context
+import certifi
+import nltk
+
+# Some Python installs ship without CA certificates; point them at certifi's bundle.
+os.environ.setdefault("SSL_CERT_FILE", certifi.where())
 
 from nltk.stem import WordNetLemmatizer
 from nltk.corpus import wordnet
 
+# Inside the project, so data fetched at build time is still there at runtime.
+NLTK_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".model_cache", "nltk")
+nltk.data.path.insert(0, NLTK_DIR)
+
+NLTK_DATA = {
+    "stopwords": "corpora/stopwords",
+    "punkt_tab": "tokenizers/punkt_tab",
+    "wordnet": "corpora/wordnet",
+    "averaged_perceptron_tagger_eng": "taggers/averaged_perceptron_tagger_eng",
+}
+
 def download_nltk_data():
-    """Download required NLTK datasets (cached to avoid repeated downloads)."""
-    nltk.download('stopwords', quiet=True)
-    nltk.download('punkt', quiet=True)
-    nltk.download('punkt_tab', quiet=True) 
-    nltk.download('wordnet', quiet=True)
-    nltk.download('averaged_perceptron_tagger', quiet=True)
-    nltk.download('averaged_perceptron_tagger_eng', quiet=True)
-    nltk.download('omw-1.4', quiet=True)
+    """Download the NLTK datasets that are not already on disk."""
+    for package, path in NLTK_DATA.items():
+        try:
+            nltk.data.find(path)
+        except LookupError:
+            try:
+                nltk.data.find(f"{path}.zip")
+            except LookupError:
+                nltk.download(package, download_dir=NLTK_DIR, quiet=True)
 
 download_nltk_data()
 
