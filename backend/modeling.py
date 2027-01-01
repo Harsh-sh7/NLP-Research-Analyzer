@@ -1,59 +1,48 @@
-import os
-os.environ.setdefault("HF_HOME", os.path.join(os.path.dirname(__file__), ".hf_cache"))
+import logging
 
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.cluster import KMeans
-from sklearn.decomposition import LatentDirichletAllocation, TruncatedSVD
+from sklearn.decomposition import PCA, LatentDirichletAllocation, TruncatedSVD
 from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import normalize
 import numpy as np
 
-# ---------------------------------------------------------------------------
-# Semantic Embeddings (sentence-transformers — encoder only, no generative AI)
-# ---------------------------------------------------------------------------
+from backend.agent.tools.retrieval import default_mode, embed_texts
 
-_sbert_model = None
+logger = logging.getLogger(__name__)
 
-def _get_sbert_model():
-    """Lazy-load the sentence-transformer model (loads once, reuses)."""
-    global _sbert_model
-    if _sbert_model is None:
-        from sentence_transformers import SentenceTransformer
-        _sbert_model = SentenceTransformer("all-MiniLM-L6-v2")
-    return _sbert_model
+
+def _lsa(raw_docs):
+    X, _ = extract_tfidf_features(raw_docs)
+    return normalize(apply_dimensionality_reduction(X, n_components=2))
 
 
 def compute_semantic_embeddings(raw_docs, chunk_size=384):
-    """Encode documents into dense semantic vectors via chunk-averaged SBERT + PCA."""
-    try:
-        from sklearn.decomposition import PCA
-        model = _get_sbert_model()
-        embeddings = []
-        for text in raw_docs:
-            chunks = [text[i:i+chunk_size] for i in range(0, min(len(text), 10_000), chunk_size)]
-            if not chunks:
-                chunks = [text[:chunk_size]]
-            chunk_embs = model.encode(chunks, show_progress_bar=False)
-            # Exponential-decay weighting: earlier chunks (abstract, intro) matter more
-            weights = np.exp(-np.arange(len(chunk_embs)) * 0.15)
-            avg = np.average(chunk_embs, axis=0, weights=weights)
-            avg = avg / np.linalg.norm(avg)
-            embeddings.append(avg)
-        raw_matrix = np.array(embeddings)
+    """Encode documents as chunk-averaged MiniLM vectors, then reduce them with PCA.
 
-        # PCA reduction — concentrates cluster signal, removes noise dimensions
-        n_components = min(raw_matrix.shape[0] - 1, 2)
-        pca = PCA(n_components=n_components, random_state=42)
-        reduced = pca.fit_transform(raw_matrix)
-        reduced = normalize(reduced)
-        return reduced
-    except Exception as e:
-        print(f"⚠️ SBERT embedding failed/OOM: {e}. Falling back to TF-IDF LSA (Latent Semantic Analysis).")
-        # Fallback to LSA (TF-IDF + SVD) which uses almost no memory
-        X, vectorizer = extract_tfidf_features(raw_docs)
-        reduced = apply_dimensionality_reduction(X, n_components=2)
-        return normalize(reduced)
+    Returns (matrix, method). method is "lsa" when TF-IDF + SVD was used instead, because
+    the model could not be loaded or RETRIEVAL_MODE=tfidf keeps it off to save memory.
+    """
+    if default_mode() == "tfidf":
+        return _lsa(raw_docs), "lsa"
+
+    try:
+        doc_vectors = []
+        for text in raw_docs:
+            chunks = [text[i:i+chunk_size] for i in range(0, min(len(text), 10_000), chunk_size)] or [text]
+            vectors = embed_texts(chunks)
+            # Exponential-decay weighting: earlier chunks (abstract, intro) matter more
+            weights = np.exp(-np.arange(len(vectors)) * 0.15)
+            doc_vectors.append(np.average(vectors, axis=0, weights=weights))
+    except Exception as exc:
+        logger.warning("Embedding model unavailable (%s); using TF-IDF + SVD", exc)
+        return _lsa(raw_docs), "lsa"
+
+    matrix = normalize(np.array(doc_vectors))
+    if len(raw_docs) < 3:
+        return matrix, "minilm"  # too few documents for a 2D projection
+    return normalize(PCA(n_components=2, random_state=42).fit_transform(matrix)), "minilm"
 
 
 def dynamic_max_features(docs):

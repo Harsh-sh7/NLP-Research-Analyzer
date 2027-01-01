@@ -28,10 +28,7 @@ uploads/*
 !uploads/.gitkeep
 
 # ─── ML / AI caches ──────────────────────────────────
-.hf_cache/
-faiss_index/
-*.faiss
-*.index
+.model_cache/
 
 # ─── OS ──────────────────────────────────────────────
 .DS_Store

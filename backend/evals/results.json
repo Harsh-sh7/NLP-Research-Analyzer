@@ -1,0 +1,27 @@
+{
+  "questions": 50,
+  "passages": 388,
+  "results": {
+    "tfidf": {
+      "hit@1": 0.32,
+      "hit@3": 0.68,
+      "hit@5": 0.76,
+      "mrr@10": 0.505,
+      "seconds": 0.03
+    },
+    "embedding": {
+      "hit@1": 0.52,
+      "hit@3": 0.84,
+      "hit@5": 0.88,
+      "mrr@10": 0.679,
+      "seconds": 15.71
+    },
+    "hybrid": {
+      "hit@1": 0.5,
+      "hit@3": 0.88,
+      "hit@5": 0.92,
+      "mrr@10": 0.684,
+      "seconds": 15.63
+    }
+  }
+}

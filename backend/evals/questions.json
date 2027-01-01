@@ -1,0 +1,61 @@
+[
+  {"question": "How do companies stop an intruder from moving around the network after the first break-in?", "evidence": "preventing lateral movement after initial compromise"},
+  {"question": "What tools collect logs from many security products in one place to spot threats?", "evidence": "platforms aggregate logs from firewalls"},
+  {"question": "How can fake decoy systems help catch attackers?", "evidence": "deploys honeypots and honeytokens"},
+  {"question": "How is the damage from a hacked admin account kept small?", "evidence": "minimize the blast radius of compromised administrator accounts"},
+  {"question": "Why do criminals steal files before locking a victim's computers?", "evidence": "threatening public disclosure to compel payment"},
+  {"question": "How do gangs rent out their malware to other criminals?", "evidence": "operate affiliate programs with revenue-sharing models"},
+  {"question": "What kind of backups let a company recover without paying attackers?", "evidence": "immutable backup strategies with air-gapped storage"},
+  {"question": "Which score estimates the chance that a flaw will be attacked in the next month?", "evidence": "likelihood of exploitation in the wild within the next 30 days"},
+  {"question": "How are third-party libraries checked for known security holes?", "evidence": "tools audit open-source dependencies in application manifests"},
+  {"question": "How can a site be protected while developers are still writing the real fix?", "evidence": "enforce virtual patching rules"},
+  {"question": "Who pays outside hackers for reporting problems responsibly?", "evidence": "Bug bounty programs incentivize responsible disclosure"},
+
+  {"question": "How do quantum computers make right answers more likely and wrong ones cancel out?", "evidence": "destructively cancelling incorrect paths"},
+  {"question": "How many physical qubits do today's noisy machines have?", "evidence": "operate with 50-1000 physical qubits"},
+  {"question": "Which mixed classical and quantum methods suit near-term hardware?", "evidence": "hybrid classical-quantum approaches suited for near-term hardware constraints"},
+  {"question": "What makes qubits lose their state?", "evidence": "interactions with thermal phonons and electromagnetic fluctuations"},
+  {"question": "How cold do superconducting processors need to be kept?", "evidence": "dilution refrigerators operating near 15 millikelvin"},
+  {"question": "What error rate must hardware beat for long computations to be possible?", "evidence": "provided the physical error rate falls below a critical threshold"},
+  {"question": "Which quantum method threatens today's public-key encryption?", "evidence": "directly threatening RSA-2048 encryption"},
+  {"question": "How much faster can a quantum computer search an unsorted database?", "evidence": "provides quadratic speedup, reducing database search"},
+  {"question": "What encryption will replace schemes that quantum computers can break?", "evidence": "has selected lattice-based schemes"},
+  {"question": "How can quantum computing help find new medicines?", "evidence": "ground-state energies for drug discovery"},
+
+  {"question": "How can someone get a skin problem checked without visiting a clinic?", "evidence": "submit clinical photographs through mobile applications for dermatologist review"},
+  {"question": "How much did online doctor visits grow during the pandemic?", "evidence": "virtual visit volumes increasing over 3000%"},
+  {"question": "When does home monitoring automatically warn a care team?", "evidence": "trigger automated clinical alerts when physiological parameters exceed individualized thresholds"},
+  {"question": "Can a watch notice an irregular heartbeat?", "evidence": "sensors in smartwatches detect irregular heart rhythms"},
+  {"question": "How do diabetes patients share sugar levels with their doctor from home?", "evidence": "remotely adjust insulin dosing through telehealth portals"},
+  {"question": "How is a patient's mood tracked between therapy sessions?", "evidence": "track depression and anxiety symptom trajectories"},
+  {"question": "What standard lets wearables exchange data with hospital records?", "evidence": "APIs to standardize clinical data exchange"},
+  {"question": "Does a doctor have to see someone in person before prescribing strong drugs online?", "evidence": "requires at least one in-person evaluation before prescribing controlled substances"},
+  {"question": "How do small-town hospitals get stroke experts quickly?", "evidence": "connect rural emergency departments with board-certified vascular neurologists"},
+  {"question": "What is being done for elderly people who struggle with health technology?", "evidence": "improve technology adoption rates among elderly and low-income populations"},
+  {"question": "How do physicians get permission to practise in several states faster?", "evidence": "obtain expedited licenses in participating member states"},
+
+  {"question": "Which universal agent does not need a model of its environment?", "evidence": "the first model-free agent proven to be asymptotically"},
+  {"question": "Why was it an open problem to prove agents without environment models optimal?", "evidence": "has been repeatedly highlighted as an open problem"},
+
+  {"question": "How many questions per day can each visitor ask the literature review dashboard?", "evidence": "a limit of 25 requests per IP address per day"},
+  {"question": "What share of software engineering review studies publish their data?", "evidence": "only 31.5% of the 537 analyzed studies shared their data"},
+  {"question": "What skills make knowledge graphs hard for many researchers to use?", "evidence": "such as writing SPARQL queries or navigating complex graph schemas"},
+
+  {"question": "Why is there so little public data on how people search digital libraries?", "evidence": "the scarcity of publicly available datasets on user search patterns due to privacy concerns"},
+  {"question": "What are the building blocks of each simulated library user?", "evidence": "feature three specialized modules: profile, memory, and interaction"},
+  {"question": "Which prompting method lets simulated searchers reason before acting?", "evidence": "to include reasoning and action steps"},
+
+  {"question": "How are suggestions for similar artworks produced?", "evidence": "three complementary recommenders"},
+  {"question": "Why are the pictures in the public art test set poor for visual recognition?", "evidence": "is too small to perform effective visual recognition"},
+  {"question": "How accurate was an early neural network at recognising saints in paintings?", "evidence": "achieved about 70% F1"},
+
+  {"question": "How many tyre types must a driver use in a race?", "evidence": "require the use of at least two different tire compounds"},
+  {"question": "How do racing teams prepare plans before the race starts?", "evidence": "a large number of Monte Carlo simulations to prepare three to four baseline strategies"},
+  {"question": "How does the race strategy agent learn to respond to rivals?", "evidence": "extending the policy with an interaction module and adopting a self-play training scheme"},
+
+  {"question": "Which metric punishes AI models for guessing on microscopy questions?", "evidence": "This metric rigorously punishes speculative behavior"},
+  {"question": "Why do older AI benchmarks give inflated results?", "evidence": "leading to rampant data contamination and inflated performance"},
+
+  {"question": "What happens when a trading AI is given instructions that are too vague?", "evidence": "overly vague instructions can reduce the output quality"},
+  {"question": "Which months were used to test the stock trading agents without leaking future data?", "evidence": "period from September 2023 to November 2025"}
+]

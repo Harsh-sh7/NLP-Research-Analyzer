@@ -44,9 +44,9 @@ class NLPService:
         
         # 3. Choose Clustering Space (TF-IDF vs SBERT)
         if use_semantic:
-            X = modeling.compute_semantic_embeddings(raw_docs)
+            X, embedding_method = modeling.compute_semantic_embeddings(raw_docs)
         else:
-            X = X_tfidf
+            X, embedding_method = X_tfidf, "tfidf"
             
         n_docs = len(raw_docs)
         
@@ -165,6 +165,7 @@ class NLPService:
 
         return {
             "vectorization_mode": vectorization_mode,
+            "embedding_method": embedding_method,  # what actually ran: tfidf, minilm or lsa
             "k_clusters": k,
             "suggested_k": suggested_k,
             "scores_per_k": scores_per_k_str,
