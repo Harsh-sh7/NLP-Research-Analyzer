@@ -217,7 +217,7 @@ export default function Dashboard() {
             </CardTitle>
             <CardDescription className="text-zinc-400 mt-1.5 font-light">
               Deploy an autonomous research agent to decompose complex search queries, visit live URLs,
-              perform FAISS semantic index chunk RAG, and generate fully cited Markdown reports.
+              pick the most relevant passages with hybrid retrieval, and write a Markdown report with sources.
             </CardDescription>
           </CardHeader>
           <CardContent className="pt-2">

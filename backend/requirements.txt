@@ -4,10 +4,11 @@ websockets
 pydantic>=2.0
 pydantic-settings
 email-validator
+python-dotenv
 
 # Auth
 python-jose[cryptography]
-passlib[bcrypt]
+bcrypt
 python-multipart
 
 # MongoDB
@@ -16,26 +17,18 @@ pymongo[srv]
 # NLP / ML
 scikit-learn
 nltk
-sentence-transformers
 numpy
-pandas
+networkx
+fastembed  # all-MiniLM-L6-v2 on ONNX Runtime, no PyTorch
 
 # Documents
 pypdf
 beautifulsoup4
 requests
+certifi
 
 # Agent / LLM
 langgraph
-langchain
+langchain-core
 langchain-groq
-langchain-community
 langchain-tavily
-tavily-python
-
-# Utilities
-python-dotenv
-networkx
-plotly
-matplotlib
-

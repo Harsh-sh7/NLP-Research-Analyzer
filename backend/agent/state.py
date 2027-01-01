@@ -1,5 +1,4 @@
-import operator
-from typing import TypedDict, Annotated
+from typing import TypedDict
 
 
 class AgentState(TypedDict):
@@ -8,7 +7,7 @@ class AgentState(TypedDict):
     completed_tasks: list[str]
     search_results: list[dict]
     scraped_urls: list[str]
-    context_library: Annotated[list[str], operator.add]
+    context_library: list[str]
     citations: dict[str, str]
     report_draft: str
     revision_count: int

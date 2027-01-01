@@ -631,7 +631,7 @@ export default function ResearchWorkspace() {
                     { val: currentJob.report.metrics.tasks, label: "Sub-Queries" },
                     { val: currentJob.report.metrics.sources, label: "Web Sources" },
                     { val: currentJob.report.metrics.pages_scraped, label: "Pages Indexed" },
-                    { val: currentJob.report.metrics.context_chunks, label: "FAISS Nodes" },
+                    { val: currentJob.report.metrics.context_chunks, label: "Passages Used" },
                     { val: currentJob.report.metrics.revisions, label: "Review Cycles" }
                   ].map((stat, i) => (
                     <div key={i} className="p-3.5 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-850 rounded-xl text-center shadow-xs">

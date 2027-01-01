@@ -2,10 +2,24 @@ from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
 
 
+CONTEXT_BUDGET = 12_000  # characters, to stay inside Groq's free-tier token limit
+
+
+def build_context(passages, budget=CONTEXT_BUDGET):
+    """Join whole passages, best first, until the budget is used up."""
+    chosen, used = [], 0
+    for passage in passages:
+        used += len(passage) + 2
+        if used > budget + 2:
+            break
+        chosen.append(passage)
+    return "\n\n".join(chosen)
+
+
 def synthesizer_node(state):
     llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0.4)
 
-    context = "\n\n".join(state.get("context_library", []))
+    context = build_context(state.get("context_library", []))
     snippets = "\n".join([
         f"- {r.get('title', '')}: {r.get('snippet', '')}"
         for r in state.get("search_results", [])
@@ -16,8 +30,8 @@ def synthesizer_node(state):
     if feedback:
         feedback_block = f"\n\nREVIEWER FEEDBACK TO ADDRESS:\n{feedback}"
 
-    urls = list(set(
-        r.get("url", "") for r in state.get("search_results", []) if r.get("url")
+    urls = list(dict.fromkeys(
+        r["url"] for r in state.get("search_results", []) if r.get("url")
     ))
     urls_block = "\n".join([f"- {u}" for u in urls[:15]])
 
@@ -57,7 +71,7 @@ def synthesizer_node(state):
         "query": state["research_query"],
         "tasks": ", ".join(state.get("task_list", [])),
         "snippets": snippets[:4000],
-        "context": context[:12000],
+        "context": context,
         "urls": urls_block,
         "feedback": feedback_block,
     })

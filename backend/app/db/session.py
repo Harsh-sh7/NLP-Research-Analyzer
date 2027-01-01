@@ -7,13 +7,15 @@ from backend.app.core.config import settings
 # PyMongo's MongoClient manages its own internal connection pool, so one
 # instance per process is correct and thread-safe.
 _client: MongoClient | None = None
+_indexes_ready = False
 
 
 def get_client() -> MongoClient:
     """Return the shared MongoClient, creating it on first call."""
     global _client
     if _client is None:
-        _client = MongoClient(settings.MONGODB_URI)
+        # Fail after 5s instead of pymongo's default 30s when the database is unreachable.
+        _client = MongoClient(settings.MONGODB_URI, serverSelectionTimeoutMS=5000)
     return _client
 
 
@@ -22,15 +24,24 @@ def get_db() -> Database:
     FastAPI dependency — yields the MongoDB database object.
     Usage in a route: db: Database = Depends(get_db)
     """
+    ensure_indexes()
     return get_client()[settings.MONGODB_DB_NAME]
+
+
+def ensure_indexes() -> None:
+    """Create indexes once per process, on the first successful connection."""
+    global _indexes_ready
+    if not _indexes_ready:
+        create_indexes()
+        _indexes_ready = True
 
 
 def create_indexes() -> None:
     """
-    Create all necessary MongoDB indexes at application startup.
+    Create all necessary MongoDB indexes.
     Safe to call multiple times (createIndex is idempotent).
     """
-    db = get_db()
+    db = get_client()[settings.MONGODB_DB_NAME]
 
     # users: unique email lookup + username lookup
     db["users"].create_index([("email", ASCENDING)], unique=True)

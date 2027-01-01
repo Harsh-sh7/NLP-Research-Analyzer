@@ -60,11 +60,13 @@ def upload_documents(
     os.makedirs(user_upload_dir, exist_ok=True)
 
     for file in files:
-        name = file.filename.lower()
+        # Keep only the base name: a client can send "../../x" as a filename.
+        filename = os.path.basename((file.filename or "").replace("\\", "/"))
+        name = filename.lower()
         if not (name.endswith(".txt") or name.endswith(".pdf")):
             continue
 
-        file_path = os.path.join(user_upload_dir, file.filename)
+        file_path = os.path.join(user_upload_dir, filename)
         with open(file_path, "wb") as buffer:
             shutil.copyfileobj(file.file, buffer)
 
@@ -84,7 +86,7 @@ def upload_documents(
         doc = {
             "_id": str(uuid.uuid4()),
             "user_id": user_id,
-            "filename": file.filename,
+            "filename": filename,
             "file_path": file_path,
             "content": content,
             "file_size": file_size,
